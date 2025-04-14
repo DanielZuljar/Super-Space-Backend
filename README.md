@@ -5,7 +5,7 @@
 ### Application Properties
 To use the project add an application.properties file in the resources directory.
 
-
+```properties
 
 spring.application.name=super-space-api
 spring.datasource.url=jdbc:postgresql://localhost:5432/super_space_reservation
@@ -31,3 +31,4 @@ server.port=8080
 server.servlet.context-path=/api
 jwt.secret=supersecretduckspasswordtokens11**
 jwt.expiration=3600000
+```
