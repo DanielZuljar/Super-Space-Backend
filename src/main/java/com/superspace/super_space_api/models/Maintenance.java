@@ -13,10 +13,10 @@ public class Maintenance {
         private int id;
 
         @Temporal(TemporalType.TIMESTAMP)
-        private LocalTime startTime;
+        private Date startTime;
 
         @Temporal(TemporalType.TIMESTAMP)
-        private LocalTime endTime;
+        private Date endTime;
 
         @ManyToOne
         private Dock dock;
@@ -24,7 +24,7 @@ public class Maintenance {
     public Maintenance() {
     }
 
-    public Maintenance(LocalTime startTime, LocalTime endTime, Dock dock) {
+    public Maintenance(Date startTime, Date endTime, Dock dock) {
         this.startTime = startTime;
         this.endTime = endTime;
         this.dock = dock;
@@ -38,19 +38,19 @@ public class Maintenance {
         this.id = id;
     }
 
-    public LocalTime getStartTime() {
+    public Date getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(LocalTime startTime) {
+    public void setStartTime(Date startTime) {
         this.startTime = startTime;
     }
 
-    public LocalTime getEndTime() {
+    public Date getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(LocalTime endTime) {
+    public void setEndTime(Date endTime) {
         this.endTime = endTime;
     }
 
