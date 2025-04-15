@@ -9,23 +9,23 @@ import java.util.Date;
 
 public class ReservationDTO {
 
-    public Date startTime;
-    public Date endTime;
+    public String startTime;
+    public String endTime;
     public Dock dock;
     public SpaceShip spaceship;
 
-    public ReservationDTO(Dock dock, Date startTime, Date endTime, SpaceShip spaceship) {
+    public ReservationDTO(Dock dock, String startTime, String endTime, SpaceShip spaceship) {
         this.dock = dock;
         this.startTime = startTime;
         this.endTime = endTime;
         this.spaceship = spaceship;
     }
 
-    public Date getStartTime() {
+    public String getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(Date startTime) {
+    public void setStartTime(String startTime) {
         this.startTime = startTime;
     }
 
@@ -45,11 +45,11 @@ public class ReservationDTO {
         this.spaceship = spaceship;
     }
 
-    public Date getEndTime() {
+    public String getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(Date endTime) {
+    public void setEndTime(String endTime) {
         this.endTime = endTime;
     }
 }
