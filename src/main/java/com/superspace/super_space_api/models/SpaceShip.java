@@ -33,7 +33,6 @@ public class SpaceShip {
         this.size = size;
         this.imageUrl = imageUrl;
         this.profile = profile;
-        this.reservations = List.of();
         this.dangerous_cargo = dangerous_cargo;
     }
 
