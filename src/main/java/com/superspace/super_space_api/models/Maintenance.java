@@ -2,6 +2,7 @@ package com.superspace.super_space_api.models;
 
 import jakarta.persistence.*;
 
+import java.time.LocalTime;
 import java.util.Date;
 
 @Entity
@@ -12,10 +13,10 @@ public class Maintenance {
         private int id;
 
         @Temporal(TemporalType.TIMESTAMP)
-        private Date startTime;
+        private LocalTime startTime;
 
         @Temporal(TemporalType.TIMESTAMP)
-        private Date endTime;
+        private LocalTime endTime;
 
         @ManyToOne
         private Dock dock;
@@ -23,7 +24,7 @@ public class Maintenance {
     public Maintenance() {
     }
 
-    public Maintenance(Date startTime, Date endTime, Dock dock) {
+    public Maintenance(LocalTime startTime, LocalTime endTime, Dock dock) {
         this.startTime = startTime;
         this.endTime = endTime;
         this.dock = dock;
@@ -37,19 +38,19 @@ public class Maintenance {
         this.id = id;
     }
 
-    public Date getStartTime() {
+    public LocalTime getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(Date startTime) {
+    public void setStartTime(LocalTime startTime) {
         this.startTime = startTime;
     }
 
-    public Date getEndTime() {
+    public LocalTime getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(Date endTime) {
+    public void setEndTime(LocalTime endTime) {
         this.endTime = endTime;
     }
 
