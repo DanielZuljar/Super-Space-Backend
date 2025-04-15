@@ -7,7 +7,9 @@ import com.superspace.super_space_api.models.Reservation;
 import com.superspace.super_space_api.models.SpaceShip;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
 
+@Component
 public class seeder {
 
     private DockDAO dockDAO;
@@ -32,7 +34,8 @@ public class seeder {
 
     private void seedProfile() {
 
-        Profile profileAdmin = new Profile();
+        Profile profileAdmin = profileDAO.createProfile("Bernard", "Bernard123!?", Profile.Role.ADMIN);
+
 
 
 
