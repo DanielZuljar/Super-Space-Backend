@@ -1,10 +1,14 @@
 package com.superspace.super_space_api.controller;
 
+import com.superspace.super_space_api.dao.ProfileDAO;
 import com.superspace.super_space_api.dao.ReservationDAO;
 import com.superspace.super_space_api.dto.ReservationDTO;
+import com.superspace.super_space_api.models.Profile;
 import com.superspace.super_space_api.models.Reservation;
 import com.superspace.super_space_api.services.ReservationService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,9 +21,12 @@ public class ReservationController {
 
     private final ReservationService reservationService;
 
-    public ReservationController(ReservationDAO reservationDAO, ReservationService reservationService) {
+    private final ProfileDAO profileDAO;
+
+    public ReservationController(ReservationDAO reservationDAO, ReservationService reservationService, ProfileDAO profileDAO) {
         this.reservationDAO = reservationDAO;
         this.reservationService = reservationService;
+        this.profileDAO = profileDAO;
     }
 
     @GetMapping

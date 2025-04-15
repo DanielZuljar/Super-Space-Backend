@@ -1,5 +1,6 @@
 package com.superspace.super_space_api.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -21,9 +22,11 @@ public class Reservation {
     private Date endTime;
 
     @ManyToOne
+    @JsonIgnoreProperties("reservations")
     private SpaceShip spaceShip;
 
     @ManyToOne
+    @JsonIgnoreProperties("reservations")
     private Dock dock;
 
 

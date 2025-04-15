@@ -1,5 +1,6 @@
 package com.superspace.super_space_api.dao;
 
+import com.superspace.super_space_api.models.Profile;
 import com.superspace.super_space_api.models.Reservation;
 import org.springframework.stereotype.Component;
 
@@ -32,5 +33,15 @@ public class ReservationDAO {
 
         }
         return upcomingAndActiveReservations;
+    }
+
+    public List<Reservation> getUserReservations(Profile profile) {
+        List<Reservation> userReservations = new ArrayList<>();
+        for (Reservation reservation : this.reservationRepository.findAll()){
+            if (profile.getSpaceShips().contains(reservation.getSpaceShip())){
+                userReservations.add(reservation);
+            }
+        }
+        return userReservations;
     }
 }

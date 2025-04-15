@@ -34,6 +34,12 @@ public class Dock {
         this.maintenance = maintenance;
     }
 
+    public Dock(int dockNummer, int level, String size) {
+        this.dockNummer = dockNummer;
+        this.level = level;
+        this.size = size;
+    }
+
     public int getId() {
         return id;
     }
