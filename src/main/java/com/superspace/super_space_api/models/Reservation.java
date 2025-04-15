@@ -30,12 +30,11 @@ public class Reservation {
     public Reservation() {
     }
 
-    public Reservation(int id, Date startTime, Date endTime, SpaceShip spaceShip, Dock dock) {
-        this.id = id;
+    public Reservation(Date startTime, Date endTime, Dock dock, SpaceShip spaceShip) {
         this.startTime = startTime;
         this.endTime = endTime;
-        this.spaceShip = spaceShip;
         this.dock = dock;
+        this.spaceShip = spaceShip;
     }
 
     public int getId() {

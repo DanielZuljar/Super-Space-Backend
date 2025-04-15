@@ -24,8 +24,7 @@ public class Maintenance {
     public Maintenance() {
     }
 
-    public Maintenance(int id, Date startTime, Date endTime, Dock dock) {
-        this.id = id;
+    public Maintenance(Date startTime, Date endTime, Dock dock) {
         this.startTime = startTime;
         this.endTime = endTime;
         this.dock = dock;
