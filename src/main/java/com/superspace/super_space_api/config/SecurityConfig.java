@@ -1,8 +1,10 @@
 package com.superspace.super_space_api.config;
 
+import com.superspace.super_space_api.models.Profile;
 import com.superspace.super_space_api.services.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -41,9 +43,11 @@ public class SecurityConfig {
                 .userDetailsService(userService)
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
-                        .requestMatchers("/auth/**", "/products/**", "/categories/**").permitAll()
+                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/dock/**").permitAll()
+                        .requestMatchers("/reservation/**", "/spaceship").hasRole(Profile.Role.ADMIN.name())
                         .requestMatchers("/error").anonymous()
-                        .anyRequest().authenticated()
+                        .anyRequest().hasRole(Profile.Role.ADMIN.name())
                 )
                 .build();
     }

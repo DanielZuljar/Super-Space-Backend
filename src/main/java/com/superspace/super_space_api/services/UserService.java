@@ -26,6 +26,6 @@ public class UserService implements UserDetailsService {
         return new User(
                 username,
                 profile.getPassword(),
-                Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")));
+                Collections.singletonList(new SimpleGrantedAuthority(profile.getRole().name())));
     }
 }
