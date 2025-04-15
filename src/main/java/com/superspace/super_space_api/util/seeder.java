@@ -1,10 +1,7 @@
 package com.superspace.super_space_api.util;
 
 import com.superspace.super_space_api.dao.*;
-import com.superspace.super_space_api.models.Maintenance;
 import com.superspace.super_space_api.models.Profile;
-import com.superspace.super_space_api.models.Reservation;
-import com.superspace.super_space_api.models.SpaceShip;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -34,7 +31,7 @@ public class seeder {
 
     private void seedProfile() {
 
-        Profile profileAdmin = profileDAO.createProfile("Bernard", "Bernard123!?", Profile.Role.ADMIN);
+        Profile profileAdmin = profileDAO.createProfile("Bernard", "Bernard123!?", Profile.Role.ADMIN, "Super Earth");
 
 
 
