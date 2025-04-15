@@ -51,8 +51,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<LoginResponse> register(@RequestBody ProfileDTO profileDTO) {
-        System.out.println("register");
-        Profile profile = profileDAO.createProfile(profileDTO.username, profileDTO.password, Profile.Role.ADMIN);
+        Profile profile = profileDAO.createProfile(profileDTO.username, profileDTO.password, Profile.Role.USER);
 
         try {
             String token = jwtUtil.generateToken(profileDTO.username);
