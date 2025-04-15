@@ -1,4 +1,81 @@
 package com.superspace.super_space_api.models;
 
+import jakarta.persistence.*;
+
+import javax.management.relation.Role;
+import java.util.List;
+
+@Entity(name = "Profile")
+//@Table
 public class Profile {
+
+    @Id
+    @GeneratedValue
+    private int id;
+
+    private String username;
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL)
+    private List<SpaceShip> spaceShips;
+
+    public enum Role {
+        USER,
+        ADMIN
+    }
+
+    public Profile() {
+    }
+
+    public Profile(List<SpaceShip> spaceShips, Role role, String password, String username) {
+        this.spaceShips = spaceShips;
+        this.role = role;
+        this.password = password;
+        this.username = username;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public List<SpaceShip> getSpaceShips() {
+        return spaceShips;
+    }
+
+    public void setSpaceShips(List<SpaceShip> spaceShips) {
+        this.spaceShips = spaceShips;
+    }
 }
+
+
