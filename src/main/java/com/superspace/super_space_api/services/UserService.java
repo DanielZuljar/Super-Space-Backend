@@ -22,6 +22,9 @@ public class UserService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Profile profile = userRepository.findByUsername(username);
+        if (profile == null) {
+            throw new UsernameNotFoundException(username);
+        }
 
         return new User(
                 username,

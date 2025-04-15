@@ -15,10 +15,10 @@ public class Reservation {
     private int id;
 
     @Temporal(TemporalType.TIMESTAMP)
-    private LocalTime startTime;
+    private Date startTime;
 
     @Temporal(TemporalType.TIMESTAMP)
-    private LocalTime endTime;
+    private Date endTime;
 
     @ManyToOne
     private SpaceShip spaceShip;
@@ -30,11 +30,12 @@ public class Reservation {
     public Reservation() {
     }
 
-    public Reservation(LocalTime startTime, LocalTime endTime, Dock dock, SpaceShip spaceShip) {
+    public Reservation(int id, Date startTime, Date endTime, SpaceShip spaceShip, Dock dock) {
+        this.id = id;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.dock = dock;
         this.spaceShip = spaceShip;
+        this.dock = dock;
     }
 
     public int getId() {
@@ -45,19 +46,19 @@ public class Reservation {
         this.id = id;
     }
 
-    public LocalTime getStartTime() {
+    public Date getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(LocalTime startTime) {
+    public void setStartTime(Date startTime) {
         this.startTime = startTime;
     }
 
-    public LocalTime getEndTime() {
+    public Date getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(LocalTime endTime) {
+    public void setEndTime(Date endTime) {
         this.endTime = endTime;
     }
 
