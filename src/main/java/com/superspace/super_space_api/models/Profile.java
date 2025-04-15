@@ -19,6 +19,8 @@ public class Profile {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    private String faction;
+
     @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL)
     private List<SpaceShip> spaceShips;
 
@@ -30,11 +32,12 @@ public class Profile {
     public Profile() {
     }
 
-    public Profile(List<SpaceShip> spaceShips, Role role, String password, String username) {
+    public Profile(List<SpaceShip> spaceShips, Role role, String password, String username, String faction) {
         this.spaceShips = spaceShips;
         this.role = role;
         this.password = password;
         this.username = username;
+        this.faction = faction;
     }
 
     public int getId() {
@@ -67,6 +70,14 @@ public class Profile {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getFaction() {
+        return faction;
+    }
+
+    public void setFaction(String faction) {
+        this.faction = faction;
     }
 
     public List<SpaceShip> getSpaceShips() {

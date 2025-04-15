@@ -4,6 +4,7 @@ import com.superspace.super_space_api.config.JWTUtil;
 import com.superspace.super_space_api.dao.ProfileDAO;
 import com.superspace.super_space_api.dto.LoginResponse;
 import com.superspace.super_space_api.dto.ProfileDTO;
+import com.superspace.super_space_api.dto.RegisterDTO;
 import com.superspace.super_space_api.models.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,8 +51,9 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<LoginResponse> register(@RequestBody ProfileDTO profileDTO) {
-        Profile profile = profileDAO.createProfile(profileDTO.username, profileDTO.password, Profile.Role.USER);
+    public ResponseEntity<LoginResponse> register(@RequestBody RegisterDTO registerDTO) {
+        ProfileDTO profileDTO = registerDTO.loginDetails;
+        Profile profile = profileDAO.createProfile(profileDTO.username, profileDTO.password, Profile.Role.USER, registerDTO.faction);
 
         try {
             String token = jwtUtil.generateToken(profileDTO.username);

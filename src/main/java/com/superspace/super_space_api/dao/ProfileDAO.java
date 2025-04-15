@@ -30,7 +30,7 @@ public class ProfileDAO {
         return profile;
     }
 
-    public Profile createProfile(String username, String password, Profile.Role role) {
+    public Profile createProfile(String username, String password, Profile.Role role, String faction) {
         if (!credentialValidator.isValidUsername(username)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid username");
         }
@@ -44,7 +44,7 @@ public class ProfileDAO {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exists");
         }
 
-        Profile newProfile = new Profile(List.of(), role, passwordEncoder.encode(password), username);
+        Profile newProfile = new Profile(List.of(), role, passwordEncoder.encode(password), username, faction);
         return userRepository.save(newProfile);
     }
 
