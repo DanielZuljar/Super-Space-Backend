@@ -4,13 +4,15 @@ import com.superspace.super_space_api.models.Dock;
 import com.superspace.super_space_api.models.Reservation;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Component
 public class DockDAO {
     private DockRepository dockRepository;
+    private ReservationDAO reservationDAO;
 
     public DockDAO(DockRepository dockRepository) {
         this.dockRepository = dockRepository;
@@ -20,15 +22,60 @@ public class DockDAO {
         return this.dockRepository.findAll();
     }
 
-    public List<Dock> getAvailableDocks(Date date) {
+    public List<Dock> getAvailableDocks(Instant dateTime) {
         List<Dock> availableDocks = new ArrayList<>();
-        for (Dock dock : this.getAllDocks()) {
+        List<Dock> allDocks = this.getAllDocks();
+
+        for (Dock dock : allDocks) {
+            boolean isAvailable = true;
+
+            boolean isDockReserved = false;
             for (Reservation reservation : dock.getReservations()) {
-                if (!reservation.getStartTime().after(date) && !reservation.getEndTime().before(date)) {
-                    availableDocks.add(dock);
+                if (!reservation.getStartTime().toInstant().isAfter(dateTime) &&
+                        !reservation.getEndTime().toInstant().isBefore(dateTime)) {
+                    isDockReserved = true;
+                    break;
                 }
+            }
+
+            if (isDockReserved) {
+                continue;
+            }
+
+            for (Dock adjacentDock : getAdjacentDocks(dock, allDocks)) {
+                for (Reservation reservation : adjacentDock.getReservations()) {
+                    if (!reservation.getStartTime().toInstant().isAfter(dateTime) &&
+                            !reservation.getEndTime().toInstant().isBefore(dateTime)) {
+                        if (reservation.getSpaceShip() != null &&
+                                reservation.getSpaceShip().isDangerous_cargo()) {
+                            isAvailable = false;
+                            break;
+                        }
+                    }
+                }
+                if (!isAvailable) break;
+            }
+
+            if (isAvailable) {
+                availableDocks.add(dock);
             }
         }
         return availableDocks;
+    }
+
+    private List<Dock> getAdjacentDocks(Dock dock, List<Dock> allDocks) {
+        List<Dock> adjacentDocks = new ArrayList<>();
+        int dockPosition = dock.getDockNummer();
+        int totalDocks = 12;
+
+        for (Dock d : allDocks) {
+            int currentPosition = d.getDockNummer();
+            int diff = Math.abs(currentPosition - dockPosition);
+
+            if (diff == 1 || diff == totalDocks - 1) {
+                adjacentDocks.add(d);
+            }
+        }
+        return adjacentDocks;
     }
 }

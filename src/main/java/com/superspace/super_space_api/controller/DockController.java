@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 
+import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
@@ -18,10 +19,12 @@ import java.util.List;
 public class DockController {
     private final DockDAO dockDAO;
     private final DateTimeFormatter timeFormatter;
+    private final DateTimeFormatter dateTimeFormatter;
 
-    public DockController(DockDAO dockDAO, DateTimeFormatter timeFormatter){
+    public DockController(DockDAO dockDAO, DateTimeFormatter timeFormatter, DateTimeFormatter dateTimeFormatter){
         this.dockDAO = dockDAO;
         this.timeFormatter = timeFormatter;
+        this.dateTimeFormatter = dateTimeFormatter;
     }
 
 
@@ -33,7 +36,7 @@ public class DockController {
 
     @GetMapping("/{time}")
     public ResponseEntity<List<Dock>> getAvailableDocks(@PathVariable String time) {
-        Date date = (Date) timeFormatter.parse(time);
-        return ResponseEntity.ok(dockDAO.getAvailableDocks(date));
+        Instant instant = Instant.from(timeFormatter.parse(time));
+        return ResponseEntity.ok(dockDAO.getAvailableDocks(instant));
     }
 }
