@@ -1,5 +1,6 @@
 package com.superspace.super_space_api.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import javax.management.relation.Role;
@@ -22,6 +23,7 @@ public class Profile {
     private String faction;
 
     @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private List<SpaceShip> spaceShips;
 
     public enum Role {

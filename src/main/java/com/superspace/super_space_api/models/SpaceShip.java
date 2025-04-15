@@ -1,5 +1,6 @@
 package com.superspace.super_space_api.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -16,7 +17,9 @@ public class SpaceShip {
     private String size;
     private String imageUrl;
 
+
     @ManyToOne
+    @JsonBackReference
     private Profile profile;
 
     @OneToMany(mappedBy = "spaceShip", cascade = CascadeType.ALL)
