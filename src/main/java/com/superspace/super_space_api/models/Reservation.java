@@ -3,6 +3,7 @@ package com.superspace.super_space_api.models;
 import jakarta.persistence.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalTime;
 import java.util.Date;
 
 @Entity(name = "reservation")

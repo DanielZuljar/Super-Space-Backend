@@ -2,6 +2,7 @@ package com.superspace.super_space_api.models;
 
 import jakarta.persistence.*;
 
+import java.time.LocalTime;
 import java.util.Date;
 
 @Entity
