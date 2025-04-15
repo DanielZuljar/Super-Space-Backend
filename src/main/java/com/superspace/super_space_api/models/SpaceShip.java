@@ -22,16 +22,19 @@ public class SpaceShip {
     @OneToMany(mappedBy = "spaceShip", cascade = CascadeType.ALL)
     private List<Reservation> reservations;
 
+    private boolean dangerous_cargo;
+
 
     public SpaceShip() {
     }
 
-    public SpaceShip(String type, String size, String imageUrl, Profile profile, List<Reservation> reservations) {
+    public SpaceShip(String type, String size, String imageUrl, Profile profile, boolean dangerous_cargo) {
         this.type = type;
         this.size = size;
         this.imageUrl = imageUrl;
         this.profile = profile;
-        this.reservations = reservations;
+        this.reservations = List.of();
+        this.dangerous_cargo = dangerous_cargo;
     }
 
     public int getId() {
@@ -80,6 +83,14 @@ public class SpaceShip {
 
     public void setReservations(List<Reservation> reservations) {
         this.reservations = reservations;
+    }
+
+    public boolean isDangerous_cargo() {
+        return dangerous_cargo;
+    }
+
+    public void setDangerous_cargo(boolean dangerous_cargo) {
+        this.dangerous_cargo = dangerous_cargo;
     }
 }
 
