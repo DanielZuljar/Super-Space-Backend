@@ -1,7 +1,7 @@
 package com.superspace.super_space_api.config;
 
 import com.superspace.super_space_api.models.Profile;
-import com.superspace.super_space_api.services.UserService;
+import com.superspace.super_space_api.services.ProfileService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -26,11 +26,11 @@ import java.util.List;
 @EnableWebSecurity
 public class SecurityConfig {
     private final JWTFilter filter;
-    private final UserService userService;
+    private final ProfileService profileService;
 
-    public SecurityConfig(JWTFilter filter, UserService userService) {
+    public SecurityConfig(JWTFilter filter, ProfileService profileService) {
         this.filter = filter;
-        this.userService = userService;
+        this.profileService = profileService;
     }
 
     @Bean
@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource())) //Gebruik expliciet de CORS-configuratie
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .userDetailsService(userService)
+                .userDetailsService(profileService)
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
                         .requestMatchers("/auth/**").permitAll()

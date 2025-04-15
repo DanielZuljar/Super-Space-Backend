@@ -1,7 +1,7 @@
 package com.superspace.super_space_api.config;
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.superspace.super_space_api.services.UserService;
+import com.superspace.super_space_api.services.ProfileService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,11 +17,11 @@ import java.io.IOException;
 @Component
 public class JWTFilter extends OncePerRequestFilter {
 
-    private final UserService userService;
+    private final ProfileService profileService;
     private final JWTUtil jwtTokenUtil;
 
-    public JWTFilter(UserService userService, JWTUtil jwtTokenUtil) {
-        this.userService = userService;
+    public JWTFilter(ProfileService profileService, JWTUtil jwtTokenUtil) {
+        this.profileService = profileService;
         this.jwtTokenUtil = jwtTokenUtil;
     }
 
@@ -37,7 +37,7 @@ public class JWTFilter extends OncePerRequestFilter {
                 try {
                     String email = jwtTokenUtil.validateTokenAndRetrieveSubject(jwt);
                     try {
-                        UserDetails userDetails = userService.loadUserByUsername(email);
+                        UserDetails userDetails = profileService.loadUserByUsername(email);
                         UsernamePasswordAuthenticationToken authToken =
                                 new UsernamePasswordAuthenticationToken(email, userDetails.getPassword(), userDetails.getAuthorities());
                         if (SecurityContextHolder.getContext().getAuthentication() == null) {
