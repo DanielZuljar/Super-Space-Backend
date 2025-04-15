@@ -69,15 +69,20 @@ public class DockDAO {
     private List<Dock> getAdjacentDocks(Dock dock, List<Dock> allDocks) {
         List<Dock> adjacentDocks = new ArrayList<>();
         int dockPosition = dock.getDockNummer();
-        int totalDocks = 12;
+        int dockLevel = dock.getLevel();
+        int docksPerLevel = 12;
 
         for (Dock d : allDocks) {
             int currentPosition = d.getDockNummer();
-            int diff = Math.abs(currentPosition - dockPosition);
+            int currentLevel = d.getLevel();
 
-            if (diff == 1 || diff == totalDocks - 1) {
-                adjacentDocks.add(d);
+            if (currentLevel == dockLevel) {
+                int diff = Math.abs(currentPosition - dockPosition);
+                if (diff == 1 || diff == docksPerLevel - 1) {
+                    adjacentDocks.add(d);
+                }
             }
+
         }
         return adjacentDocks;
     }
