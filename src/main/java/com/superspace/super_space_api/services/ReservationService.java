@@ -27,13 +27,11 @@ public class ReservationService {
 
         String startTime = reservationDTO.getStartTime();
         String endTime = reservationDTO.getEndTime();
-        SpaceShip spaceShip = reservationDTO.getSpaceship();
-        Dock dock = reservationDTO.getDock();
 
         Date startTimeParsed = (Date) timeFormatter.parse(startTime);
         Date endTimeParsed = (Date) timeFormatter.parse(endTime);
 
-        Reservation reservation = new Reservation(startTimeParsed, endTimeParsed, dock, spaceShip);
+        Reservation reservation = new Reservation(startTimeParsed, endTimeParsed, reservationDTO.getDock(), reservationDTO.getSpaceship());
 
         reservationRepository.save(reservation);
 
