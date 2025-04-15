@@ -101,14 +101,14 @@ public class seeder {
         spaceShipRepository.save(spaceShip);
         Date now = new Date();
         Date then = new Date(2099, 4, 15);
-        Reservation reservation = new Reservation(now, then, dock12, spaceShip);
+        Reservation reservation = new Reservation(now, then, dock7, spaceShip);
         reservationRepository.save(reservation);
 
         List<Reservation> reservationList = new ArrayList<>();
         reservationList.add(reservation);
         dock12.setReservations(reservationList);
 
-        dockRepository.save(dock12);
+        dockRepository.save(dock7);
 
     }
 

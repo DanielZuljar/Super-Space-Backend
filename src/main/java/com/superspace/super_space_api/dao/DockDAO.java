@@ -31,8 +31,11 @@ public class DockDAO {
 
             boolean isDockReserved = false;
             for (Reservation reservation : dock.getReservations()) {
-                if (!reservation.getStartTime().toInstant().isAfter(dateTime) &&
-                        !reservation.getEndTime().toInstant().isBefore(dateTime)) {
+                if (dateTime.isBefore(reservation.getStartTime().toInstant()) ||
+                        dateTime.isAfter(reservation.getEndTime().toInstant())) {
+
+                } else {
+
                     isDockReserved = true;
                     break;
                 }
