@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 import java.util.List;
 
-@Entity
-@Table(name = "spaceShip")
+@Entity(name = "spaceShip")
+//@Table
 public class SpaceShip {
 
     @Id

@@ -5,8 +5,8 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
-@Entity
-@Table(name = "reservation")
+@Entity(name = "reservation")
+//@Table
 public class Reservation {
 
     @Id

@@ -5,8 +5,8 @@ import jakarta.persistence.*;
 import javax.management.relation.Role;
 import java.util.List;
 
-@Entity
-@Table(name = "Profile")
+@Entity(name = "Profile")
+//@Table
 public class Profile {
 
     @Id

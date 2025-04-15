@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 import java.util.List;
 
-@Entity
-@Table(name = "dock")
+@Entity(name = "dock")
+//@Table
 public class Dock {
 
         @Id
