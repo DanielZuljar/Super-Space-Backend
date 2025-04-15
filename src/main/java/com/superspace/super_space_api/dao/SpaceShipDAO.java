@@ -7,8 +7,13 @@ import java.util.List;
 
 @Component
 public class SpaceShipDAO {
+    private SpaceShipRepository spaceShipRepository;
+
+    public SpaceShipDAO(SpaceShipRepository spaceShipRepository) {
+        this.spaceShipRepository = spaceShipRepository;
+    }
 
     public List<SpaceShip> getAllSpaceShips() {
-        return null;
+        return this.spaceShipRepository.findAll();
     }
 }
