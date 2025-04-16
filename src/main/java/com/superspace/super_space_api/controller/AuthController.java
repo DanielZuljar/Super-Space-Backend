@@ -9,6 +9,7 @@ import com.superspace.super_space_api.dto.RegisterDTO;
 import com.superspace.super_space_api.dto.SpaceShipDTO;
 import com.superspace.super_space_api.models.Profile;
 import com.superspace.super_space_api.models.SpaceShip;
+import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -58,6 +59,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @Transactional
     public ResponseEntity<LoginResponse> register(@RequestBody RegisterDTO registerDTO) {
         ProfileDTO profileDTO = registerDTO.loginDetails;
         SpaceShipDTO spaceShipDTO = registerDTO.spaceShipDetails;

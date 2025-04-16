@@ -1,7 +1,45 @@
 package com.superspace.super_space_api.dao;
 
+import com.superspace.super_space_api.dto.MaintenanceDTO;
+import com.superspace.super_space_api.models.Dock;
+import com.superspace.super_space_api.models.Maintenance;
 import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import java.util.List;
 
 @Component
 public class MaintenanceDAO {
+
+    private final MaintenanceRepository maintenanceRepository;
+    private final DockDAO dockDAO;
+    private final DateTimeFormatter timeFormatter;
+
+    public MaintenanceDAO(MaintenanceRepository maintenanceRepository, DockDAO dockDAO, DateTimeFormatter timeFormatter) {
+        this.maintenanceRepository = maintenanceRepository;
+        this.dockDAO = dockDAO;
+        this.timeFormatter = timeFormatter;
+    }
+
+    public Maintenance scheduleMaintenance(MaintenanceDTO maintenanceDTO) {
+        Dock dock = dockDAO.getDock(maintenanceDTO.dockId);
+
+        Date startTimeParsed = Date.from(Instant.from(timeFormatter.parse(maintenanceDTO.startTime)));
+        Date endTimeParsed = Date.from(Instant.from(timeFormatter.parse(maintenanceDTO.endTime)));
+
+        Maintenance maintenance = new Maintenance(startTimeParsed, endTimeParsed, dock);
+
+        return maintenanceRepository.save(maintenance);
+    }
+
+    public List<Maintenance> getAllMaintenance() {
+        return maintenanceRepository.findAll();
+    }
+
+    public List<Maintenance> getAllMaintenanceByDockId(int dockId) {
+        Dock dock = dockDAO.getDock(dockId);
+        return maintenanceRepository.findAllByDock(dock);
+    }
 }

@@ -45,7 +45,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests((auth) -> auth
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/dock/**").permitAll()
-                        .requestMatchers("reservation/**").hasRole(Profile.Role.ADMIN.name())
+                        .requestMatchers("reservation/**", "maintenance/**").hasRole(Profile.Role.ADMIN.name())
                         .requestMatchers(HttpMethod.GET, "/spaceship").hasRole(Profile.Role.ADMIN.name())
                         .requestMatchers("/error").anonymous()
                         .anyRequest().authenticated()
