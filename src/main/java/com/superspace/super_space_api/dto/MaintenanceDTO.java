@@ -5,12 +5,11 @@ import java.util.Date;
 
 public class MaintenanceDTO {
 
-    public int id;
-    public Date startTime;
-    public Date endTime;
+    public String startTime;
+    public String endTime;
     public int dockId;
 
-    public MaintenanceDTO(Date startTime, int dockId, Date endTime) {
+    public MaintenanceDTO(String startTime, int dockId, String endTime) {
         this.startTime = startTime;
         this.dockId = dockId;
         this.endTime = endTime;

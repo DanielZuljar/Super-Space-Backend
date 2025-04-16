@@ -2,12 +2,15 @@ package com.superspace.super_space_api.dao;
 
 import com.superspace.super_space_api.models.Dock;
 import com.superspace.super_space_api.models.Reservation;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class DockDAO {
@@ -85,5 +88,13 @@ public class DockDAO {
 
         }
         return adjacentDocks;
+    }
+
+    public Dock getDock(int dockId) {
+        Optional<Dock> dock = this.dockRepository.findById(dockId);
+        if (dock.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Dock does not exist");
+        }
+        return dock.get();
     }
 }

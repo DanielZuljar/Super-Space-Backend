@@ -1,5 +1,6 @@
 package com.superspace.super_space_api.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -17,9 +18,11 @@ public class Dock {
         private String size;
 
         @OneToMany(mappedBy = "dock")
+        @JsonBackReference
         private List<Reservation> reservations;
 
         @OneToMany(mappedBy = "dock")
+        @JsonBackReference
         private List<Maintenance> maintenance;
 
 
