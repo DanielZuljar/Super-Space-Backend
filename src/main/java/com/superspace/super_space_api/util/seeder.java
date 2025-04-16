@@ -45,30 +45,30 @@ public class seeder {
     @EventListener
     public void seed(ContextRefreshedEvent event) {
         Dock dock1 = new Dock(1, 1, "M");
-        Dock dock2 = new Dock(1, 1, "S");
-        Dock dock3 = new Dock(1, 1, "S");
-        Dock dock4 = new Dock(1, 1, "L");
-        Dock dock5 = new Dock(1, 1, "S");
-        Dock dock6 = new Dock(1, 1, "S");
-        Dock dock7 = new Dock(1, 1, "M");
-        Dock dock8 = new Dock(1, 1, "S");
-        Dock dock9 = new Dock(1, 1, "S");
-        Dock dock10 = new Dock(1, 1, "L");
-        Dock dock11 = new Dock(1, 1, "S");
-        Dock dock12 = new Dock(1, 1, "S");
+        Dock dock2 = new Dock(2, 1, "S");
+        Dock dock3 = new Dock(3, 1, "S");
+        Dock dock4 = new Dock(4, 1, "L");
+        Dock dock5 = new Dock(5, 1, "S");
+        Dock dock6 = new Dock(6, 1, "S");
+        Dock dock7 = new Dock(7, 1, "M");
+        Dock dock8 = new Dock(8, 1, "S");
+        Dock dock9 = new Dock(9, 1, "S");
+        Dock dock10 = new Dock(10, 1, "L");
+        Dock dock11 = new Dock(11, 1, "S");
+        Dock dock12 = new Dock(12, 1, "S");
 
         Dock dock13 = new Dock(1, 2, "M");
-        Dock dock14 = new Dock(1, 2, "S");
-        Dock dock15 = new Dock(1, 2, "S");
-        Dock dock16 = new Dock(1, 2, "L");
-        Dock dock17 = new Dock(1, 2, "S");
-        Dock dock18 = new Dock(1, 2, "S");
-        Dock dock19 = new Dock(1, 2, "M");
-        Dock dock20 = new Dock(1, 2, "S");
-        Dock dock21 = new Dock(1, 2, "S");
-        Dock dock22 = new Dock(1, 2, "L");
-        Dock dock23 = new Dock(1, 2, "S");
-        Dock dock24 = new Dock(1, 2, "S");
+        Dock dock14 = new Dock(2, 2, "S");
+        Dock dock15 = new Dock(3, 2, "S");
+        Dock dock16 = new Dock(4, 2, "L");
+        Dock dock17 = new Dock(5, 2, "S");
+        Dock dock18 = new Dock(6, 2, "S");
+        Dock dock19 = new Dock(7, 2, "M");
+        Dock dock20 = new Dock(8, 2, "S");
+        Dock dock21 = new Dock(9, 2, "S");
+        Dock dock22 = new Dock(10, 2, "L");
+        Dock dock23 = new Dock(11, 2, "S");
+        Dock dock24 = new Dock(12, 2, "S");
 
         dockRepository.save(dock1);
         dockRepository.save(dock2);

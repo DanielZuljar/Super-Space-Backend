@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class MaintenanceDAO {
@@ -42,4 +43,14 @@ public class MaintenanceDAO {
         Dock dock = dockDAO.getDock(dockId);
         return maintenanceRepository.findAllByDock(dock);
     }
+
+    public List<Maintenance> getAllOnGoingMaintenance(Instant instant) {
+        return maintenanceRepository.findAll()
+                .stream()
+                .filter(maintenance ->
+                        maintenance.getEndTime().toInstant().isAfter(instant) &&
+                        maintenance.getStartTime().toInstant().isBefore(instant))
+                .collect(Collectors.toList());
+    }
 }
+
