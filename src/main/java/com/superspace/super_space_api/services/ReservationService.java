@@ -5,13 +5,11 @@ import com.superspace.super_space_api.dao.ReservationRepository;
 import com.superspace.super_space_api.dao.SpaceShipDAO;
 import com.superspace.super_space_api.dto.ReservationDTO;
 import com.superspace.super_space_api.models.Dock;
-import com.superspace.super_space_api.models.Profile;
 import com.superspace.super_space_api.models.Reservation;
 import com.superspace.super_space_api.models.SpaceShip;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
