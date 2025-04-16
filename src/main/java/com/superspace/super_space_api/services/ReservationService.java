@@ -8,6 +8,8 @@ import com.superspace.super_space_api.models.Reservation;
 import com.superspace.super_space_api.models.SpaceShip;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
@@ -28,8 +30,8 @@ public class ReservationService {
         String startTime = reservationDTO.getStartTime();
         String endTime = reservationDTO.getEndTime();
 
-        Date startTimeParsed = (Date) timeFormatter.parse(startTime);
-        Date endTimeParsed = (Date) timeFormatter.parse(endTime);
+        Date startTimeParsed = Date.from(Instant.from(timeFormatter.parse(startTime)));
+        Date endTimeParsed = Date.from(Instant.from(timeFormatter.parse(startTime)));
 
         Reservation reservation = new Reservation(startTimeParsed, endTimeParsed, reservationDTO.getDock(), reservationDTO.getSpaceship());
 
