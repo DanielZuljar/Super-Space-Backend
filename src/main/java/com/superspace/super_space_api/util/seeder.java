@@ -45,30 +45,30 @@ public class seeder {
     @EventListener
     public void seed(ContextRefreshedEvent event) {
         Dock dock1 = new Dock(1, 1, "M");
-        Dock dock2 = new Dock(2, 1, "S");
-        Dock dock3 = new Dock(3, 1, "S");
-        Dock dock4 = new Dock(4, 1, "L");
-        Dock dock5 = new Dock(5, 1, "S");
-        Dock dock6 = new Dock(6, 1, "S");
-        Dock dock7 = new Dock(7, 1, "M");
-        Dock dock8 = new Dock(8, 1, "S");
-        Dock dock9 = new Dock(9, 1, "S");
-        Dock dock10 = new Dock(10, 1, "L");
-        Dock dock11 = new Dock(11, 1, "S");
-        Dock dock12 = new Dock(12, 1, "S");
+        Dock dock2 = new Dock(1, 1, "S");
+        Dock dock3 = new Dock(1, 1, "S");
+        Dock dock4 = new Dock(1, 1, "L");
+        Dock dock5 = new Dock(1, 1, "S");
+        Dock dock6 = new Dock(1, 1, "S");
+        Dock dock7 = new Dock(1, 1, "M");
+        Dock dock8 = new Dock(1, 1, "S");
+        Dock dock9 = new Dock(1, 1, "S");
+        Dock dock10 = new Dock(1, 1, "L");
+        Dock dock11 = new Dock(1, 1, "S");
+        Dock dock12 = new Dock(1, 1, "S");
 
         Dock dock13 = new Dock(1, 2, "M");
-        Dock dock14 = new Dock(2, 2, "S");
-        Dock dock15 = new Dock(3, 2, "S");
-        Dock dock16 = new Dock(4, 2, "L");
-        Dock dock17 = new Dock(5, 2, "S");
-        Dock dock18 = new Dock(6, 2, "S");
-        Dock dock19 = new Dock(7, 2, "M");
-        Dock dock20 = new Dock(8, 2, "S");
-        Dock dock21 = new Dock(9, 2, "S");
-        Dock dock22 = new Dock(10, 2, "L");
-        Dock dock23 = new Dock(11, 2, "S");
-        Dock dock24 = new Dock(12, 2, "S");
+        Dock dock14 = new Dock(1, 2, "S");
+        Dock dock15 = new Dock(1, 2, "S");
+        Dock dock16 = new Dock(1, 2, "L");
+        Dock dock17 = new Dock(1, 2, "S");
+        Dock dock18 = new Dock(1, 2, "S");
+        Dock dock19 = new Dock(1, 2, "M");
+        Dock dock20 = new Dock(1, 2, "S");
+        Dock dock21 = new Dock(1, 2, "S");
+        Dock dock22 = new Dock(1, 2, "L");
+        Dock dock23 = new Dock(1, 2, "S");
+        Dock dock24 = new Dock(1, 2, "S");
 
         dockRepository.save(dock1);
         dockRepository.save(dock2);
@@ -99,16 +99,21 @@ public class seeder {
         Profile profileAdmin = profileDAO.createProfile("Bernard", "Bernard123!?", Profile.Role.ADMIN, "Super Earth");
         SpaceShip spaceShip = new SpaceShip("Trade", "M", "https://public.blenderkit.com/thumbnails/assets/4417107aabaa4a46b4225172c1008b8f/files/thumbnail_f5cdda86-4e61-4222-924b-215aaadd86ca.png.256x256_q85.png.webp?webp_generated=1742820361", profileAdmin, false);
         spaceShipRepository.save(spaceShip);
+
+        Profile profileUser = profileDAO.createProfile("John5", "John_456!", Profile.Role.USER, "Super Earth");
+        SpaceShip spaceShip1 = new SpaceShip("Trade", "S", "https://public.blenderkit.com/thumbnails/assets/4417107aabaa4a46b4225172c1008b8f/files/thumbnail_f5cdda86-4e61-4222-924b-215aaadd86ca.png.256x256_q85.png.webp?webp_generated=1742820361", profileAdmin, false);
+        spaceShipRepository.save(spaceShip1);
+
         Date now = new Date();
         Date then = new Date(2099, 4, 15);
-        Reservation reservation = new Reservation(now, then, dock7, spaceShip);
+        Reservation reservation = new Reservation(now, then, dock12, spaceShip);
         reservationRepository.save(reservation);
 
         List<Reservation> reservationList = new ArrayList<>();
         reservationList.add(reservation);
         dock12.setReservations(reservationList);
 
-        dockRepository.save(dock7);
+        dockRepository.save(dock12);
 
     }
 
