@@ -13,9 +13,11 @@ public class SpaceShip {
     @GeneratedValue
     private int id;
 
+    private String name;
     private String type;
     private String size;
     private String imageUrl;
+
 
 
     @ManyToOne
@@ -31,7 +33,8 @@ public class SpaceShip {
     public SpaceShip() {
     }
 
-    public SpaceShip(String type, String size, String imageUrl, Profile profile, boolean dangerous_cargo) {
+    public SpaceShip(String name, String type, String size, String imageUrl, Profile profile, boolean dangerous_cargo) {
+        this.name = name;
         this.type = type;
         this.size = size;
         this.imageUrl = imageUrl;
@@ -45,6 +48,14 @@ public class SpaceShip {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getType() {

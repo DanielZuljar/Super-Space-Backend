@@ -5,9 +5,10 @@ public class SpaceShipDTO {
     public String size;
     public String type;
     public String imageUrl;
+    public String name;
     public boolean dangerousCargo;
 
-    public SpaceShipDTO(String size, String type, String imageUrl) {
+    public SpaceShipDTO(String name, String size, String type, String imageUrl) {
         this.size = size;
         this.type = type;
         this.imageUrl = imageUrl;

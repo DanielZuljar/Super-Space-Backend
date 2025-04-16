@@ -20,7 +20,7 @@ public class SpaceShipDAO {
     }
 
     public SpaceShip createSpaceShip(SpaceShipDTO spaceShipDTO, Profile profile) {
-        SpaceShip spaceShip = new SpaceShip(spaceShipDTO.type, spaceShipDTO.size, spaceShipDTO.imageUrl, profile, spaceShipDTO.dangerousCargo);
+        SpaceShip spaceShip = new SpaceShip(spaceShipDTO.name, spaceShipDTO.type, spaceShipDTO.size, spaceShipDTO.imageUrl, profile, spaceShipDTO.dangerousCargo);
         return this.spaceShipRepository.save(spaceShip);
     }
 }
