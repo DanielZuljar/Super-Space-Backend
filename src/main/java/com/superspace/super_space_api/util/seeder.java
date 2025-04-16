@@ -106,7 +106,7 @@ public class seeder {
 
         Date now = new Date();
         Date then = new Date(2099, 4, 15);
-        Reservation reservation = new Reservation(now, then, dock12, spaceShip1);
+        Reservation reservation = new Reservation(now, then, dock12, spaceShip);
         reservationRepository.save(reservation);
 
         List<Reservation> reservationList = new ArrayList<>();
