@@ -3,12 +3,15 @@ package com.superspace.super_space_api.dao;
 import com.superspace.super_space_api.dto.MaintenanceDTO;
 import com.superspace.super_space_api.models.Dock;
 import com.superspace.super_space_api.models.Maintenance;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Component
@@ -51,6 +54,19 @@ public class MaintenanceDAO {
                         maintenance.getEndTime().toInstant().isAfter(instant) &&
                         maintenance.getStartTime().toInstant().isBefore(instant))
                 .collect(Collectors.toList());
+    }
+
+    public Maintenance findMaintenanceById(int id){
+        Optional<Maintenance> maintenance = maintenanceRepository.findById(id);
+        if(maintenance.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("Maintenance with ID %d not found", id));
+        }
+        return maintenance.get();
+    }
+
+    public void deleteMaintenance(int id) {
+        Maintenance maintenance = findMaintenanceById(id);
+        maintenanceRepository.delete(maintenance);
     }
 }
 

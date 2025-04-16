@@ -11,45 +11,13 @@ public class ReservationDTO {
 
     public String startTime;
     public String endTime;
-    public Dock dock;
-    public SpaceShip spaceship;
+    public int dockId;
+    public int spaceShipId;
 
-    public ReservationDTO(Dock dock, String startTime, String endTime, SpaceShip spaceship) {
-        this.dock = dock;
+    public ReservationDTO(String startTime, String endTime, int dockId, int spaceShipId) {
         this.startTime = startTime;
         this.endTime = endTime;
-        this.spaceship = spaceship;
-    }
-
-    public String getStartTime() {
-        return startTime;
-    }
-
-    public void setStartTime(String startTime) {
-        this.startTime = startTime;
-    }
-
-    public Dock getDock() {
-        return dock;
-    }
-
-    public void setDock(Dock dock) {
-        this.dock = dock;
-    }
-
-    public SpaceShip getSpaceship() {
-        return spaceship;
-    }
-
-    public void setSpaceship(SpaceShip spaceship) {
-        this.spaceship = spaceship;
-    }
-
-    public String getEndTime() {
-        return endTime;
-    }
-
-    public void setEndTime(String endTime) {
-        this.endTime = endTime;
+        this.dockId = dockId;
+        this.spaceShipId = spaceShipId;
     }
 }
