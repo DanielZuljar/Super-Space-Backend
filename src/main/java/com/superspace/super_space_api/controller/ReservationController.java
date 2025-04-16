@@ -20,9 +20,7 @@ import java.util.List;
 public class ReservationController {
 
     private final ReservationDAO reservationDAO;
-
     private final ReservationService reservationService;
-
     private final ProfileDAO profileDAO;
 
     private final JWTUtil jwtUtil;

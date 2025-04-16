@@ -9,6 +9,7 @@ public class SpaceShipDTO {
     public boolean dangerousCargo;
 
     public SpaceShipDTO(String name, String size, String type, String imageUrl) {
+        this.name = name;
         this.size = size;
         this.type = type;
         this.imageUrl = imageUrl;
