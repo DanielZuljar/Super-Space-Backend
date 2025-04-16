@@ -36,14 +36,12 @@ public class DockDAO {
             for (Reservation reservation : dock.getReservations()) {
                 if (dateTime.isBefore(reservation.getStartTime().toInstant()) ||
                         dateTime.isAfter(reservation.getEndTime().toInstant())) {
-
-                } else {
-
+                }
+                else {
                     isDockReserved = true;
                     break;
                 }
             }
-
             if (isDockReserved) {
                 continue;
             }
@@ -85,7 +83,6 @@ public class DockDAO {
                     adjacentDocks.add(d);
                 }
             }
-
         }
         return adjacentDocks;
     }

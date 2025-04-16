@@ -1,6 +1,8 @@
 package com.superspace.super_space_api.services;
 
+import com.superspace.super_space_api.dao.DockRepository;
 import com.superspace.super_space_api.dao.ReservationRepository;
+import com.superspace.super_space_api.dao.SpaceShipRepository;
 import com.superspace.super_space_api.dto.ReservationDTO;
 import com.superspace.super_space_api.models.Dock;
 import com.superspace.super_space_api.models.Profile;
@@ -15,31 +17,40 @@ import java.util.Date;
 
 @Service
 public class ReservationService {
-
-
     private final ReservationRepository reservationRepository;
-    private final DateTimeFormatter timeFormatter;
 
-    public ReservationService(ReservationRepository reservationRepository, DateTimeFormatter timeFormatter) {
+    private static final DateTimeFormatter timeFormatter =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
+                    .withZone(ZoneId.systemDefault());
+    private final DockRepository dockRepository;
+    private final SpaceShipRepository spaceShipRepository;
+
+    public ReservationService(ReservationRepository reservationRepository, DockRepository dockRepository, SpaceShipRepository spaceShipRepository) {
         this.reservationRepository = reservationRepository;
-        this.timeFormatter = timeFormatter;
+        this.dockRepository = dockRepository;
+        this.spaceShipRepository = spaceShipRepository;
     }
 
     public void createReservation(ReservationDTO reservationDTO) {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ISO_INSTANT;
 
-        String startTime = reservationDTO.getStartTime();
-        String endTime = reservationDTO.getEndTime();
+            Instant startInstant = Instant.from(formatter.parse(reservationDTO.getStartTime()));
+            Instant endInstant = Instant.from(formatter.parse(reservationDTO.getEndTime()));
 
-        Date startTimeParsed = Date.from(Instant.from(timeFormatter.parse(startTime)));
-        Date endTimeParsed = Date.from(Instant.from(timeFormatter.parse(endTime)));
+            Date startDate = Date.from(startInstant);
+            Date endDate = Date.from(endInstant);
 
-        Reservation reservation = new Reservation(startTimeParsed, endTimeParsed, reservationDTO.getDock(), reservationDTO.getSpaceship());
+            Dock dock = dockRepository.findById(reservationDTO.getDock().getId())
+                    .orElseThrow(() -> new RuntimeException("Dock not found"));
 
-        reservationRepository.save(reservation);
+            SpaceShip spaceship = spaceShipRepository.findById(reservationDTO.getSpaceship().getId())
+                    .orElseThrow(() -> new RuntimeException("Spaceship not found"));
 
-
-
+            Reservation reservation = new Reservation(startDate, endDate, dock, spaceship);
+            reservationRepository.save(reservation);
+        } catch (Exception e) {
+            throw new RuntimeException("Error creating reservation: " + e.getMessage(), e);
+        }
     }
-
-
 }
