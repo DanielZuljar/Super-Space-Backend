@@ -1,5 +1,6 @@
 package com.superspace.super_space_api.controller;
 
+import com.superspace.super_space_api.config.JWTUtil;
 import com.superspace.super_space_api.dao.ProfileDAO;
 import com.superspace.super_space_api.dao.ReservationDAO;
 import com.superspace.super_space_api.dto.ReservationDTO;
@@ -11,6 +12,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -23,11 +25,15 @@ public class ReservationController {
 
     private final ProfileDAO profileDAO;
 
-    public ReservationController(ReservationDAO reservationDAO, ReservationService reservationService, ProfileDAO profileDAO) {
+    private final JWTUtil jwtUtil;
+
+    public ReservationController(ReservationDAO reservationDAO, ReservationService reservationService, ProfileDAO profileDAO, JWTUtil jwtUtil) {
         this.reservationDAO = reservationDAO;
         this.reservationService = reservationService;
         this.profileDAO = profileDAO;
+        this.jwtUtil = jwtUtil;
     }
+
 
     @GetMapping
     public ResponseEntity<List<Reservation>> getAllReservations() {
@@ -49,4 +55,18 @@ public class ReservationController {
 
         return ResponseEntity.ok("reservation placed.");
     }
+
+    @GetMapping("/getUpcomingReservations")
+    public List<Reservation> getUpcomingReservations(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.replace("Bearer ", "");
+        String username = jwtUtil.validateTokenAndRetrieveSubject(token);
+        Profile profile = profileDAO.findByUsername(username);
+
+        if (profile.getRole() == Profile.Role.ADMIN) {
+            return reservationDAO.getUpcomingAndActiveReservations(new Date());
+        } else {
+            return reservationDAO.getUpcomingAndActiveUserReservations(profile, new Date());
+        }
+    }
+
 }

@@ -24,16 +24,28 @@ public class ReservationDAO {
         this.reservationRepository.deleteById(id);
     }
 
+
+    public List<Reservation> getUpcomingAndActiveUserReservations(Profile profile, Date date) {
+        List<Reservation> userReservations = new ArrayList<>();
+        for (Reservation reservation : this.reservationRepository.findAll()) {
+            if (reservation.getEndTime().after(date) &&
+                    profile.getSpaceShips().contains(reservation.getSpaceShip())) {
+                userReservations.add(reservation);
+            }
+        }
+        return userReservations;
+    }
+
     public List<Reservation> getUpcomingAndActiveReservations(Date date) {
         List<Reservation> upcomingAndActiveReservations = new ArrayList<>();
         for (Reservation reservation : this.reservationRepository.findAll()) {
             if (reservation.getEndTime().after(date)) {
                 upcomingAndActiveReservations.add(reservation);
             }
-
         }
         return upcomingAndActiveReservations;
     }
+
 
     public List<Reservation> getUserReservations(Profile profile) {
         List<Reservation> userReservations = new ArrayList<>();
@@ -44,4 +56,6 @@ public class ReservationDAO {
         }
         return userReservations;
     }
+
+
 }

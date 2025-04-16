@@ -101,12 +101,12 @@ public class seeder {
         spaceShipRepository.save(spaceShip);
 
         Profile profileUser = profileDAO.createProfile("John5", "John_456!", Profile.Role.USER, "Super Earth");
-        SpaceShip spaceShip1 = new SpaceShip("Trade", "S", "https://public.blenderkit.com/thumbnails/assets/4417107aabaa4a46b4225172c1008b8f/files/thumbnail_f5cdda86-4e61-4222-924b-215aaadd86ca.png.256x256_q85.png.webp?webp_generated=1742820361", profileAdmin, false);
+        SpaceShip spaceShip1 = new SpaceShip("Trade", "S", "https://public.blenderkit.com/thumbnails/assets/4417107aabaa4a46b4225172c1008b8f/files/thumbnail_f5cdda86-4e61-4222-924b-215aaadd86ca.png.256x256_q85.png.webp?webp_generated=1742820361", profileUser, false);
         spaceShipRepository.save(spaceShip1);
 
         Date now = new Date();
         Date then = new Date(2099, 4, 15);
-        Reservation reservation = new Reservation(now, then, dock12, spaceShip);
+        Reservation reservation = new Reservation(now, then, dock12, spaceShip1);
         reservationRepository.save(reservation);
 
         List<Reservation> reservationList = new ArrayList<>();
@@ -114,6 +114,11 @@ public class seeder {
         dock12.setReservations(reservationList);
 
         dockRepository.save(dock12);
+
+
+
+
+
 
     }
 
