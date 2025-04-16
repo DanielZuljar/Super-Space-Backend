@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class SpaceShipDAO {
@@ -31,5 +32,13 @@ public class SpaceShipDAO {
     public SpaceShip createSpaceShip(SpaceShipDTO spaceShipDTO, Profile profile) {
         SpaceShip spaceShip = new SpaceShip(spaceShipDTO.name, spaceShipDTO.type, spaceShipDTO.size, spaceShipDTO.imageUrl, profile, spaceShipDTO.dangerousCargo);
         return this.spaceShipRepository.save(spaceShip);
+    }
+
+    public SpaceShip getSpaceShip(int spaceShipId) {
+        Optional<SpaceShip> spaceShipOptional = this.spaceShipRepository.findById(spaceShipId);
+        if(spaceShipOptional.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("Space ship with ID %d not found", spaceShipId));
+        }
+        return spaceShipOptional.get();
     }
 }

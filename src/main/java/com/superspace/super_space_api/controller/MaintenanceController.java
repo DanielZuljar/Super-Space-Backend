@@ -44,4 +44,12 @@ public class MaintenanceController {
 
         return ResponseEntity.ok(maintenanceDAO.getAllOnGoingMaintenance(instant));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteMaintenance(@PathVariable int id) {
+
+        maintenanceDAO.deleteMaintenance(id);
+
+        return ResponseEntity.ok("Deleted maintenance with id " + id);
+    }
 }
