@@ -8,23 +8,23 @@ import java.util.Date;
 @Entity
 public class Maintenance {
 
-        @Id
-        @GeneratedValue
-        private int id;
+    @Id
+    @GeneratedValue
+    private int id;
 
-        @Temporal(TemporalType.TIMESTAMP)
-        private String startTime;
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date startTime;
 
-        @Temporal(TemporalType.TIMESTAMP)
-        private String endTime;
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date endTime;
 
-        @ManyToOne
-        private Dock dock;
+    @ManyToOne
+    private Dock dock;
 
     public Maintenance() {
     }
 
-    public Maintenance(String startTime, String endTime, Dock dock) {
+    public Maintenance(Date startTime, Date endTime, Dock dock) {
         this.startTime = startTime;
         this.endTime = endTime;
         this.dock = dock;
@@ -38,19 +38,19 @@ public class Maintenance {
         this.id = id;
     }
 
-    public String getStartTime() {
+    public Date getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(String startTime) {
+    public void setStartTime(Date startTime) {
         this.startTime = startTime;
     }
 
-    public String getEndTime() {
+    public Date getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(String endTime) {
+    public void setEndTime(Date endTime) {
         this.endTime = endTime;
     }
 
