@@ -40,7 +40,7 @@ public class JWTUtil {
         return jwt.getClaim("email").asString();
     }
 
-    public String getTokenFromHeaders(HttpHeaders headers){
+    public String getTokenFromHeaders(HttpHeaders headers) {
         String authHeader = headers.getFirst("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             return authHeader.substring(7);
