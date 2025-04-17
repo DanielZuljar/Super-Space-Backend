@@ -101,7 +101,7 @@ public class seeder {
         spaceShipRepository.save(spaceShip);
 
         Profile profileUser = profileDAO.createProfile("John5", "John_456!", Profile.Role.USER, "Super Earth");
-        SpaceShip spaceShip1 = new SpaceShip("Nog een mooi schip", "Trade", "S", "https://public.blenderkit.com/thumbnails/assets/4417107aabaa4a46b4225172c1008b8f/files/thumbnail_f5cdda86-4e61-4222-924b-215aaadd86ca.png.256x256_q85.png.webp?webp_generated=1742820361", profileUser, false);
+        SpaceShip spaceShip1 = new SpaceShip("Nog een mooi schip", "Trade", "S", "https://public.blenderkit.com/thumbnails/assets/4417107aabaa4a46b4225172c1008b8f/files/thumbnail_f5cdda86-4e61-4222-924b-215aaadd86ca.png.256x256_q85.png.webp?webp_generated=1742820361", profileUser, true);
         spaceShipRepository.save(spaceShip1);
 
         Date now = new Date();
