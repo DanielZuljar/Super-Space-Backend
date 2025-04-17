@@ -67,7 +67,7 @@ public class DockDAO {
         return availableDocks;
     }
 
-    private List<Dock> getAdjacentDocks(Dock dock, List<Dock> allDocks) {
+    public List<Dock> getAdjacentDocks(Dock dock, List<Dock> allDocks) {
         List<Dock> adjacentDocks = new ArrayList<>();
         int dockPosition = dock.getDockNummer();
         int dockLevel = dock.getLevel();

@@ -48,7 +48,7 @@ public class DockController {
                 }
             }
 
-            return "Dock is currently free.";
+            return "Dangerous cargo";
         } else {
             return "Dock not found.";
         }

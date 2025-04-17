@@ -55,6 +55,11 @@ public class ReservationService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The dock given is not available.");
         }
 
+        if(!dock.getSize().equals(spaceShip.getSize())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ship only allowed on dock size: " + spaceShip.getSize());
+        }
+
+
         Reservation reservation = new Reservation(Date.from(startTimeParsed), Date.from(endTimeParsed), dock, spaceShip);
 
         reservationRepository.save(reservation);
