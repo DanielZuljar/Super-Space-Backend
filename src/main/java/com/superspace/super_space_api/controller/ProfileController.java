@@ -46,6 +46,8 @@ public class ProfileController {
         return ResponseEntity.ok("Reservation ID: " + id + " is deleted.");
     }
 
+
+
     @GetMapping
     public ResponseEntity<Profile> authenticatedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
