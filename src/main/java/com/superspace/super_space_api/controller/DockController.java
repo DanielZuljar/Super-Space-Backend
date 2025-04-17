@@ -33,26 +33,21 @@ public class DockController {
     }
 
     @GetMapping("gettime/{id}")
-    public String getEndTimeDock(@PathVariable int id) {
-        Optional<Dock> dockOptional = dockRepository.findById(id);
+    public ResponseEntity<String> getEndTimeDock(@PathVariable int id) {
+        Dock dock = dockDAO.getDock(id);
 
-        if (dockOptional.isPresent()) {
-            Dock dock = dockOptional.get();
-            List<Reservation> reservations = dock.getReservations();
+        List<Reservation> reservations = dock.getReservations();
 
-            Date now = new Date(); // current timestamp
+        Date now = new Date(); // current timestamp
 
-            for (Reservation res : reservations) {
-                if (now.after(res.getStartTime()) && now.before(res.getEndTime())) {
-                    return res.getEndTime().toString();
-                }
+        for (Reservation res : reservations) {
+            if (now.after(res.getStartTime()) && now.before(res.getEndTime())) {
+                return ResponseEntity.ok(res.getEndTime().toString());
             }
-
-            return "Dangerous cargo";
-        } else {
-            return "Dock not found.";
         }
-    }
+
+        return ResponseEntity.ok("Dangerous cargo");
+}
 
 
     @GetMapping
