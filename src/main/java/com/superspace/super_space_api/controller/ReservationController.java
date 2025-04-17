@@ -38,6 +38,8 @@ public class ReservationController {
         return ResponseEntity.ok(reservationDAO.getAllReservations());
     }
 
+
+
     @DeleteMapping("/{id}")
     public ResponseEntity<String> getAllReservations(@PathVariable int id) {
 
