@@ -19,7 +19,14 @@ public class SpaceShipDAO {
     }
 
     public List<SpaceShip> getAllSpaceShips() {
-        return this.spaceShipRepository.findAll();
+        List<SpaceShip> spaceShips = this.spaceShipRepository.findAll();
+        if (spaceShips == null || spaceShips.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "No ships found"
+            );
+        } else {
+            return spaceShips;
+        }
     }
 
     public SpaceShip createSpaceShip(SpaceShipDTO spaceShipDTO, Profile profile) {
