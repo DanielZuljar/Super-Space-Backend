@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
                         .requestMatchers("/auth/**").permitAll()
-                        .requestMatchers("/reservation/post").permitAll()
+                        .requestMatchers("/reservation/post").hasAnyAuthority(Profile.Role.USER.name(), Profile.Role.ADMIN.name())
                         .requestMatchers(HttpMethod.GET, "/dock/**").permitAll()
                         .requestMatchers("/reservation/**", "/maintenance/**").hasAuthority(Profile.Role.ADMIN.name())
                         .requestMatchers(HttpMethod.GET, "/spaceship").hasAuthority(Profile.Role.ADMIN.name())
