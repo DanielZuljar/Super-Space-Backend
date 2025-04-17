@@ -40,11 +40,17 @@ public class DockController {
 
         Date now = new Date(); // current timestamp
 
+
+        if (dockDAO.getAvailableDocks(Instant.now()).contains(dock)){
+            return ResponseEntity.ok("Available");
+        };
+
         for (Reservation res : reservations) {
             if (now.after(res.getStartTime()) && now.before(res.getEndTime())) {
                 return ResponseEntity.ok(res.getEndTime().toString());
             }
         }
+
 
         return ResponseEntity.ok("Dangerous cargo");
 }
